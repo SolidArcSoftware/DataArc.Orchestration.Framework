@@ -2,6 +2,7 @@
 
 using Demo.Orchestration.HR.Orchestrators.Input;
 using Demo.Orchestration.HR.Orchestrators.Ouput;
+using Demo.Persistence.Database.DbContexts;
 using Demo.Persistence.DbContexts;
 using Demo.Persistence.DbModels;
 
@@ -11,28 +12,19 @@ using Microsoft.Extensions.Logging;
 
 namespace Demo.Orchestration.HR.Orchestrators
 {
-    public sealed class OnboardEmployeeOrchestrator
-        : Orchestrator<OnboardEmployeeInput, OnboardEmployeeOutput>
+    public sealed class OnboardEmployeeOrchestrator(
+        IDbContextFactory<FinanceDbContext> financeDbContextFactory,
+        IDbContextFactory<HrDbContext> hrDbContextFactory,
+        IDbContextFactory<ItDbContext> itDbContextFactory,
+        IDbContextFactory<OperationsDbContext> operationsDbContextFactory,
+        ILogger<OnboardEmployeeOrchestrator> logger)
+                : Orchestrator<OnboardEmployeeInput, OnboardEmployeeOutput>
     {
-        private readonly IDbContextFactory<FinanceDbContext> _financeDbContextFactory;
-        private readonly IDbContextFactory<HrDbContext> _hrDbContextFactory;
-        private readonly IDbContextFactory<ItDbContext> _itDbContextFactory;
-        private readonly IDbContextFactory<OperationsDbContext> _operationsDbContextFactory;
-        private readonly ILogger<OnboardEmployeeOrchestrator> _logger;
-
-        public OnboardEmployeeOrchestrator(
-            IDbContextFactory<FinanceDbContext> financeDbContextFactory,
-            IDbContextFactory<HrDbContext> hrDbContextFactory,
-            IDbContextFactory<ItDbContext> itDbContextFactory,
-            IDbContextFactory<OperationsDbContext> operationsDbContextFactory,
-            ILogger<OnboardEmployeeOrchestrator> logger)
-        {
-            _financeDbContextFactory = financeDbContextFactory;
-            _hrDbContextFactory = hrDbContextFactory;
-            _itDbContextFactory = itDbContextFactory;
-            _operationsDbContextFactory = operationsDbContextFactory;
-            _logger = logger;
-        }
+        private readonly IDbContextFactory<FinanceDbContext> _financeDbContextFactory = financeDbContextFactory;
+        private readonly IDbContextFactory<HrDbContext> _hrDbContextFactory = hrDbContextFactory;
+        private readonly IDbContextFactory<ItDbContext> _itDbContextFactory = itDbContextFactory;
+        private readonly IDbContextFactory<OperationsDbContext> _operationsDbContextFactory = operationsDbContextFactory;
+        private readonly ILogger<OnboardEmployeeOrchestrator> _logger = logger;
 
         public override async Task<OnboardEmployeeOutput> ExecuteAsync(
             OnboardEmployeeInput input,
@@ -116,25 +108,14 @@ namespace Demo.Orchestration.HR.Orchestrators
                     await hrDbContext.Set<Employer>()
                         .AsNoTracking()
                         .FirstOrDefaultAsync(employer =>
-                            employer.Name == "SolidArcSoftware");
-
-                if (employer == null)
-                {
-                    throw new InvalidOperationException(
-                        "The demo employer could not be found.");
-                }
+                            employer.Name == "SolidArcSoftware") ?? throw new InvalidOperationException(
+                                "The demo employer could not be found.");
 
                 var department =
                     await hrDbContext.Set<Department>()
                         .AsNoTracking()
                         .FirstOrDefaultAsync(department =>
-                            department.Name == "Information Technology");
-
-                if (department == null)
-                {
-                    throw new InvalidOperationException(
-                        "The demo department could not be found.");
-                }
+                            department.Name == "Information Technology") ?? throw new InvalidOperationException("The demo department could not be found.");
 
                 var createdUtc = DateTime.UtcNow;
                 DateTimeOffset? createdOnUtc = DateTimeOffset.UtcNow;
