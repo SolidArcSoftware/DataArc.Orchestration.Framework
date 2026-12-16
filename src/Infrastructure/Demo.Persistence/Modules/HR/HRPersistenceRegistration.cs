@@ -1,4 +1,4 @@
-﻿using Demo.Persistence.DbContexts;
+﻿using Demo.Persistence.Database.DbContexts;
 
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;

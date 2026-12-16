@@ -2,6 +2,7 @@
 
 using Demo.Orchestration.HR.Orchestrators.Input;
 using Demo.Orchestration.HR.Orchestrators.Output;
+using Demo.Persistence.Database.DbContexts;
 using Demo.Persistence.DbContexts;
 
 using Microsoft.EntityFrameworkCore;
@@ -9,31 +10,21 @@ using Microsoft.Extensions.Logging;
 
 namespace Demo.Orchestration.HR.Orchestrators
 {
-    public sealed class PrepareEmployeeOnboardingOrchestrator
-        : Orchestrator<PrepareEmployeeOnboardingInput, PrepareEmployeeOnboardingOutput>
+    public sealed class PrepareEmployeeOnboardingOrchestrator(
+        IDbContextFactory<AuthDbContext> authDbContextFactory,
+        IDbContextFactory<HrDbContext> hrDbContextFactory,
+        IDbContextFactory<FinanceDbContext> financeDbContextFactory,
+        IDbContextFactory<ItDbContext> itDbContextFactory,
+        IDbContextFactory<OperationsDbContext> operationsDbContextFactory,
+        ILogger<PrepareEmployeeOnboardingOrchestrator> logger)
+                : Orchestrator<PrepareEmployeeOnboardingInput, PrepareEmployeeOnboardingOutput>
     {
-        private readonly ILogger<PrepareEmployeeOnboardingOrchestrator> _logger;
-        private readonly IDbContextFactory<AuthDbContext> _authDbContextFactory;
-        private readonly IDbContextFactory<HrDbContext> _hrDbContextFactory;
-        private readonly IDbContextFactory<FinanceDbContext> _financeDbContextFactory;
-        private readonly IDbContextFactory<ItDbContext> _itDbContextFactory;
-        private readonly IDbContextFactory<OperationsDbContext> _operationsDbContextFactory;
-
-        public PrepareEmployeeOnboardingOrchestrator(
-            IDbContextFactory<AuthDbContext> authDbContextFactory,
-            IDbContextFactory<HrDbContext> hrDbContextFactory,
-            IDbContextFactory<FinanceDbContext> financeDbContextFactory,
-            IDbContextFactory<ItDbContext> itDbContextFactory,
-            IDbContextFactory<OperationsDbContext> operationsDbContextFactory,
-            ILogger<PrepareEmployeeOnboardingOrchestrator> logger)
-        {
-            _authDbContextFactory = authDbContextFactory;
-            _hrDbContextFactory = hrDbContextFactory;
-            _financeDbContextFactory = financeDbContextFactory;
-            _itDbContextFactory = itDbContextFactory;
-            _operationsDbContextFactory = operationsDbContextFactory;
-            _logger = logger;
-        }
+        private readonly ILogger<PrepareEmployeeOnboardingOrchestrator> _logger = logger;
+        private readonly IDbContextFactory<AuthDbContext> _authDbContextFactory = authDbContextFactory;
+        private readonly IDbContextFactory<HrDbContext> _hrDbContextFactory = hrDbContextFactory;
+        private readonly IDbContextFactory<FinanceDbContext> _financeDbContextFactory = financeDbContextFactory;
+        private readonly IDbContextFactory<ItDbContext> _itDbContextFactory = itDbContextFactory;
+        private readonly IDbContextFactory<OperationsDbContext> _operationsDbContextFactory = operationsDbContextFactory;
 
         public override async Task<PrepareEmployeeOnboardingOutput> ExecuteAsync(PrepareEmployeeOnboardingInput input, PrepareEmployeeOnboardingOutput output)
         {

@@ -38,6 +38,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Remove="bin\Debug\net10.0\Scripts\._dataarcorchestrationdemo_integration.20261216_041608_052.sql" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\src\App\Demo.Application.Modules\Demo.Application.Modules.csproj" />
   </ItemGroup>
 

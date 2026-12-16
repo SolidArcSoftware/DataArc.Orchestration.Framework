@@ -2,13 +2,10 @@
 
 using Demo.Persistence.DbModels;
 
-namespace Demo.Persistence.DbContexts
+namespace Demo.Persistence.Database.DbContexts
 {
-    public class HrDbContext : DbContext
+    public class HrDbContext(DbContextOptions<HrDbContext> dbContextOptions) : DbContext(dbContextOptions)
     {
-        public HrDbContext(DbContextOptions<HrDbContext> dbContextOptions)
-            : base(dbContextOptions) { }
-
         public DbSet<Employer>? Employer { get; set; }
         public DbSet<Employee>? Employee { get; set; }
         public DbSet<Department>? Department { get; set; }

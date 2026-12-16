@@ -1,19 +1,14 @@
-﻿using Demo.Persistence.DbContexts;
+﻿using Demo.Persistence.Database.DbContexts;
 using Demo.Persistence.DbModels;
 
 using Microsoft.EntityFrameworkCore;
 
 namespace Demo.Persistence.Database.Seeder
 {
-    internal sealed class DatabaseSeeder : IDatabaseSeeder
+    internal sealed class DatabaseSeeder(
+        IDbContextFactory<HrDbContext> hrDbContextFactory) : IDatabaseSeeder
     {
-        private readonly IDbContextFactory<HrDbContext> _hrDbContextFactory;
-
-        public DatabaseSeeder(
-            IDbContextFactory<HrDbContext> hrDbContextFactory)
-        {
-            _hrDbContextFactory = hrDbContextFactory;
-        }
+        private readonly IDbContextFactory<HrDbContext> _hrDbContextFactory = hrDbContextFactory;
 
         public async Task<int> SeedDatabaseAsync()
         {
