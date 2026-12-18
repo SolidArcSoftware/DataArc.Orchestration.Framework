@@ -1,0 +1,33 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Observers\**" />
+    <Compile Remove="Orchestrators\**" />
+    <Compile Remove="Ports\**" />
+    <EmbeddedResource Remove="Observers\**" />
+    <EmbeddedResource Remove="Orchestrators\**" />
+    <EmbeddedResource Remove="Ports\**" />
+    <None Remove="Observers\**" />
+    <None Remove="Orchestrators\**" />
+    <None Remove="Ports\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="AuthOrchestrationRegistration.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="DataArc.OrchestrationFramework" Version="2.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Infrastructure\Persistence\Demo.Persistence.IT\Demo.Persistence.IT.csproj" />
+  </ItemGroup>
+
+</Project>

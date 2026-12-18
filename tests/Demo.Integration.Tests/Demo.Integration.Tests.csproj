@@ -18,10 +18,10 @@
 
   <ItemGroup>
     <PackageReference Include="coverlet.collector" Version="6.0.4" />
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.0" />
-    <PackageReference Include="NUnit" Version="4.3.2" />
-    <PackageReference Include="NUnit.Analyzers" Version="4.7.0" />
-    <PackageReference Include="NUnit3TestAdapter" Version="5.0.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="NUnit" Version="4.5.1" />
+    <PackageReference Include="NUnit.Analyzers" Version="4.10.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="5.2.0" />
   </ItemGroup>
 
   <ItemGroup>
@@ -38,7 +38,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\App\Demo.Application.Modules\Demo.Application.Modules.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Demo.Modules.Finance\Demo.Modules.Finance.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Demo.Modules.HR\Demo.Modules.HR.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Demo.Modules.Identity\Demo.Modules.Identity.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Demo.Modules.IT\Demo.Modules.IT.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Demo.Modules.Operations\Demo.Modules.Operations.csproj" />
   </ItemGroup>
 
 </Project>

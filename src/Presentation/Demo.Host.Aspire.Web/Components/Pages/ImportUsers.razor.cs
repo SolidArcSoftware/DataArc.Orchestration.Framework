@@ -25,7 +25,7 @@ public partial class ImportUsers
 
         try
         {
-            var client = HttpClientFactory.CreateClient("DataArcApi");
+            var client = HttpClientFactory.CreateClient("IdentityApi");
 
             using var response = await client.PostAsync(
                 "/api/auth/imports",

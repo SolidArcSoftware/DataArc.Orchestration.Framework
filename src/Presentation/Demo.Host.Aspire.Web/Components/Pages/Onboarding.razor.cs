@@ -37,7 +37,7 @@ public partial class Onboarding
         try
         {
             var client =
-                HttpClientFactory.CreateClient("DataArcApi");
+                HttpClientFactory.CreateClient("HRApi");
 
             var request = new OnboardEmployeeRequest
             {

@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Demo.Console.Tests": {
+      "commandName": "Project"
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker"
+    }
+  }
+}

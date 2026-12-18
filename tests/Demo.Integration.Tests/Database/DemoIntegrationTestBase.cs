@@ -1,15 +1,17 @@
 using DataArc.Core;
 using DataArc.EntityFrameworkCore;
-
-using Demo.Application.Modules.Auth;
-using Demo.Application.Modules.Finance;
-using Demo.Application.Modules.HR;
-using Demo.Application.Modules.IT;
-using Demo.Application.Modules.Operations;
-
-using Demo.Persistence.DbContexts;
-using Demo.Persistence.DbModels;
-
+using Demo.Modules.Finance;
+using Demo.Modules.HR;
+using Demo.Modules.Identity;
+using Demo.Modules.IT;
+using Demo.Modules.Operations;
+using Demo.Persistence.Finance.DbContexts;
+using Demo.Persistence.HR.DbContexts;
+using Demo.Persistence.HR.DbModels;
+using Demo.Persistence.Identity.DbContextst;
+using Demo.Persistence.Identity.DbModels;
+using Demo.Persistence.IT.DbContexts;
+using Demo.Persistence.Operations.DbContexts;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -50,7 +52,8 @@ namespace Demo.Integration.Tests.Database
             // The onboarding integration test intentionally composes the full demo.
             // HR owns the use case, but execution crosses Auth, HR, IT, Operations
             // and Finance persistence boundaries within the same physical database.
-            services.AddIdentityModule(configuration);
+            //services.AddIdentityModule(configuration);
+            services.AddAuthModule(configuration);
             services.AddHRModule(configuration);
             services.AddITModule(configuration);
             services.AddOperationsModule(configuration);

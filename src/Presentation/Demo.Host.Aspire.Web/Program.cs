@@ -11,9 +11,29 @@ builder.Services
 
 builder.Services.AddOutputCache();
 
-builder.Services.AddHttpClient("DataArcApi", client =>
+builder.Services.AddHttpClient("IdentityApi", client =>
 {
-    client.BaseAddress = new Uri("https+http://apiservice");
+    client.BaseAddress = new Uri("https+http://identity-api");
+});
+
+builder.Services.AddHttpClient("HRApi", client =>
+{
+    client.BaseAddress = new Uri("https+http://hr-api");
+});
+
+builder.Services.AddHttpClient("FinanceApi", client =>
+{
+    client.BaseAddress = new Uri("https+http://finance-api");
+});
+
+builder.Services.AddHttpClient("ITApi", client =>
+{
+    client.BaseAddress = new Uri("https+http://it-api");
+});
+
+builder.Services.AddHttpClient("OperationsApi", client =>
+{
+    client.BaseAddress = new Uri("https+http://operations-api");
 });
 
 var app = builder.Build();
