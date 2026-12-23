@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Demo.Application.Domain.SharedKernel.Policies
+﻿namespace Demo.Application.Domain.SharedKernel.Policies
 {
     public interface IPolicy<TContext>
     {

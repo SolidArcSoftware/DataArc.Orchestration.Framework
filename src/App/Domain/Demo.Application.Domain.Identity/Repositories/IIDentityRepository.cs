@@ -4,6 +4,6 @@ namespace Demo.Application.Domain.Identity.Repositories
 {
     public interface IIDentityRepository
     {
-        Task<UserDomainEntity> GetUserByNormalizedEmail(string normalizedEmail);
+        Task<UserDomainEntity> GetUserByUserName(string UserName);
     }
 }

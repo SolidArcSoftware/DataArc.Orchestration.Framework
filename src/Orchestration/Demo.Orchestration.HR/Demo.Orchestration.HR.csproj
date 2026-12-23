@@ -7,14 +7,22 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Observers\**" />
+    <Compile Remove="Ports\**" />
+    <EmbeddedResource Remove="Observers\**" />
+    <EmbeddedResource Remove="Ports\**" />
+    <None Remove="Observers\**" />
+    <None Remove="Ports\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Azure.Messaging.ServiceBus" Version="7.21.0" />
     <PackageReference Include="DataArc.OrchestrationFramework" Version="2.0.1" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\App\Domain\Demo.Application.Domain.HR\Demo.Application.Domain.HR.csproj" />
     <ProjectReference Include="..\..\App\Features\Demo.Application.Features.HR\Demo.Application.Features.HR.csproj" />
-    <ProjectReference Include="..\..\Infrastructure\Persistence\Demo.Persistence.HR\Demo.Persistence.HR.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\Demo.Infrastructure.HR\Demo.Infrastructure.HR.csproj" />
   </ItemGroup>
 
 </Project>

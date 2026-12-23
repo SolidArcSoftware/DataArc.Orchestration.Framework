@@ -1,10 +1,11 @@
-﻿using Demo.Application.Domain.Identity.Repositories;
-using Demo.Persistence.Identity.DbContextst;
-using Demo.Persistence.Identity.Repositories;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+
+using Demo.Application.Domain.Identity.Repositories;
+using Demo.Persistence.Identity.DbContextst;
+using Demo.Persistence.Identity.Repositories;
 
 namespace Demo.Persistence.Identity
 {

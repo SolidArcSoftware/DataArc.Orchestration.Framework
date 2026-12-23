@@ -4,6 +4,6 @@ namespace Demo.Application.Domain.HR.Repositories
 {
     public interface IHRRepository
     {
-        Task<EmployeeDomainModel> GetEmployeeByUserId(int userId);
+        Task<EmployeeDomainEntity> GetEmployeeByUserId(int userId);
     }
 }

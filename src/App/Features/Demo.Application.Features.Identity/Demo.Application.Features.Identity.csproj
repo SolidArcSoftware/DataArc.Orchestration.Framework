@@ -6,4 +6,27 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Compile Remove="UserResolution\**" />
+    <EmbeddedResource Remove="UserResolution\**" />
+    <None Remove="UserResolution\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="UseCases\EmployeeOnboarding\Dtos\UserResolutionRequestDto.cs" />
+    <Compile Remove="UseCases\EmployeeOnboarding\Dtos\UserResolutionResponseDto.cs" />
+    <Compile Remove="UseCases\EmployeeOnboarding\Ports\IAuthOrchestrationPort.cs" />
+    <Compile Remove="UseCases\EmployeeOnboarding\Services\IUserResolutionService.cs" />
+    <Compile Remove="UseCases\EmployeeOnboarding\Services\UserResolutionService.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Domain\Demo.Application.Domain.Identity\Demo.Application.Domain.Identity.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="DataArc.Orchestrator" Version="2.0.1" />
+    <PackageReference Include="DataArc.Observer" Version="2.0.1" />
+  </ItemGroup>
+
 </Project>

@@ -7,12 +7,24 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\App\Features\Demo.Application.Features.Identity\Demo.Application.Features.Identity.csproj" />
-    <ProjectReference Include="..\..\Orchestration\Demo.Orchestration.Identity\Demo.Orchestration.Identity.csproj" />
+    <Compile Remove="Adapters\**" />
+    <Compile Remove="Services\**" />
+    <Compile Remove="UserImports\**" />
+    <Compile Remove="UserResolution\**" />
+    <EmbeddedResource Remove="Adapters\**" />
+    <EmbeddedResource Remove="Services\**" />
+    <EmbeddedResource Remove="UserImports\**" />
+    <EmbeddedResource Remove="UserResolution\**" />
+    <None Remove="Adapters\**" />
+    <None Remove="Services\**" />
+    <None Remove="UserImports\**" />
+    <None Remove="UserResolution\**" />
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Services\" />
+    <ProjectReference Include="..\..\App\Features\Demo.Application.Features.Identity\Demo.Application.Features.Identity.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\Demo.Infrastructure.Identity\Demo.Infrastructure.Identity.csproj" />
+    <ProjectReference Include="..\..\Orchestration\Demo.Orchestration.Identity\Demo.Orchestration.Identity.csproj" />
   </ItemGroup>
 
   <ItemGroup>

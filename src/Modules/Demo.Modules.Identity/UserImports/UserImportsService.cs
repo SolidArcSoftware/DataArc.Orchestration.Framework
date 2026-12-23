@@ -1,5 +1,5 @@
-﻿using Demo.Application.Features.Identity.UserImports.Dtos;
-using Demo.Application.Features.Identity.UserImports.Services;
+﻿using Demo.Application.Features.Identity.UseCases.UserImports.Dtos;
+using Demo.Application.Features.Identity.UseCases.UserImports.Services;
 using Demo.Orchestration.Identity.Orchestrators.Input;
 using Demo.Orchestration.Identity.Ports;
 

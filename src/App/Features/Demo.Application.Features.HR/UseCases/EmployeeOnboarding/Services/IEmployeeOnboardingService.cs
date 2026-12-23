@@ -4,6 +4,6 @@ namespace Demo.Application.Features.HR.UseCases.EmployeeOnboarding.Services
 {
     public interface IEmployeeOnboardingService
     {
-        Task<OnboardEmployeeResponseDto> OnboardEmployeeAsync(OnboardEmployeeRequestDto onboardEmployeeRequest);
+        Task<EmployeeOnboardingResponseDto> OnboardEmployeeAsync(EmployeeOnboardingRequestDto onboardEmployeeRequest);
     }
 }

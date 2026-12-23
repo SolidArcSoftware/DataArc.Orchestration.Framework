@@ -4,8 +4,8 @@ using Microsoft.Extensions.DependencyInjection;
 
 using Demo.Persistence.HR.DbContexts;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using Demo.Application.Domain.HR.Repositories;
 using Demo.Persistence.HR.Repositories;
+using Demo.Application.Domain.HR.UseCases.EmployeeOnboarding.Repositories;
 
 namespace Demo.Persistence.HR
 {
@@ -23,7 +23,7 @@ namespace Demo.Persistence.HR
                 ServiceLifetime.Scoped);
 
             // Repository
-            services.TryAddScoped<IHRRepository, HRRepository>();
+            services.TryAddScoped<IEmployeeOnboardingRepository, EmployeeOnBoardingRepository>();
 
             return services;
         }

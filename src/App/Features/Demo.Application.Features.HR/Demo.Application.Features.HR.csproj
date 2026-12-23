@@ -6,4 +6,23 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Compile Remove="UseCases\EmployeeOnboarding\Observers\**" />
+    <EmbeddedResource Remove="UseCases\EmployeeOnboarding\Observers\**" />
+    <None Remove="UseCases\EmployeeOnboarding\Observers\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="UseCases\EmployeeOnboarding\Dtos\OnboardEmployeeCandidateDto.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="DataArc.Orchestrator" Version="2.0.1" />
+    <PackageReference Include="DataArc.Observer" Version="2.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Domain\Demo.Application.Domain.HR\Demo.Application.Domain.HR.csproj" />
+  </ItemGroup>
+  
 </Project>

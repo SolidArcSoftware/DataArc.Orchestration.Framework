@@ -7,14 +7,33 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Adapters\**" />
+    <Compile Remove="Ports\**" />
+    <EmbeddedResource Remove="Adapters\**" />
+    <EmbeddedResource Remove="Ports\**" />
+    <None Remove="Adapters\**" />
+    <None Remove="Ports\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="UseCases\EmployeeOnboarding\Adapters\EmployeeOnboardingOrchestrationAdapter.cs" />
+    <Compile Remove="UseCases\EmployeeOnboarding\Orchestrators\EmployeeOnboardingOrchestrator.old..cs" />
+    <Compile Remove="UseCases\EmployeeOnboarding\Orchestrators\EmployeeOnboardingPreparationOrchestrator.cs" />
+    <Compile Remove="UseCases\EmployeeOnboarding\Orchestrators\EmployeeOnboardingPreparationOrchestrator.old.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Azure.Messaging.ServiceBus" Version="7.21.0" />
     <PackageReference Include="DataArc.OrchestrationFramework" Version="2.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Azure" Version="1.14.1" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\Infrastructure\Persistence\Demo.Persistence.Identity\Demo.Persistence.Identity.csproj" />
+    <ProjectReference Include="..\..\App\Features\Demo.Application.Features.Identity\Demo.Application.Features.Identity.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\Demo.Infrastructure.Identity\Demo.Infrastructure.Identity.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Ports\" />
+    <Folder Include="UseCases\EmployeeOnboarding\Adapters\" />
+    <Folder Include="UseCases\UserImports\Observability\Telemetry\" />
   </ItemGroup>
 
 </Project>

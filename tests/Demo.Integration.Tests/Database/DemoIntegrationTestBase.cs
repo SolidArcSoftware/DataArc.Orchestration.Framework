@@ -1,20 +1,25 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+
 using DataArc.Core;
 using DataArc.EntityFrameworkCore;
+
+using Demo.Infrastructure.HR.Persistence.DbContexts;
+using Demo.Infrastructure.HR.Persistence.DbModels;
+using Demo.Infrastructure.Identity.DbContextst;
+
 using Demo.Modules.Finance;
 using Demo.Modules.HR;
 using Demo.Modules.Identity;
 using Demo.Modules.IT;
 using Demo.Modules.Operations;
+
 using Demo.Persistence.Finance.DbContexts;
-using Demo.Persistence.HR.DbContexts;
-using Demo.Persistence.HR.DbModels;
-using Demo.Persistence.Identity.DbContextst;
-using Demo.Persistence.Identity.DbModels;
 using Demo.Persistence.IT.DbContexts;
 using Demo.Persistence.Operations.DbContexts;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
+using Demo.Infrastructure.Identity.DbModels;
+
 
 namespace Demo.Integration.Tests.Database
 {
@@ -53,7 +58,7 @@ namespace Demo.Integration.Tests.Database
             // HR owns the use case, but execution crosses Auth, HR, IT, Operations
             // and Finance persistence boundaries within the same physical database.
             //services.AddIdentityModule(configuration);
-            services.AddAuthModule(configuration);
+            services.AddIdentityModule(configuration);
             services.AddHRModule(configuration);
             services.AddITModule(configuration);
             services.AddOperationsModule(configuration);

@@ -1,8 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
-
-using Demo.Application.Features.Identity.UserImports.Services;
-using Demo.Application.Features.Identity.UserResolution.Dtos;
-using Demo.Application.Features.Identity.UserResolution.Services;
+﻿using Demo.Application.Features.Identity.UseCases.UserImports.Services;
 
 namespace Demo.WebApi.Identity.Endpoints
 {
@@ -39,4 +35,4 @@ namespace Demo.WebApi.Identity.Endpoints
             return endpoints;
         }
     }
-}   
+}

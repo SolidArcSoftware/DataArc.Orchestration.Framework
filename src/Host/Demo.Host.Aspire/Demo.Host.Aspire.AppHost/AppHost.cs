@@ -23,36 +23,49 @@ serviceBus.AddServiceBusQueue("employee-onboarding-response");
 
 // Identity
 var identity = builder
-    .AddProject<Projects.Demo_WebApi_Identity>("identity-api")
+    .AddDotnetProject(
+        "identity-api",
+        "../../../Presentation/Apis/Demo.WebApi.Identity/Demo.WebApi.Identity.csproj")
     .WithReference(serviceBus)
     .WaitFor(serviceBus);
 
 // Finance
 var finance = builder
-    .AddProject<Projects.Demo_WebApi_Finance>("finance-api")
+    .AddDotnetProject(
+        "finance-api",
+        "../../../Presentation/Apis/Demo.WebApi.Finance/Demo.WebApi.Finance.csproj")
     .WithReference(serviceBus)
     .WaitFor(serviceBus);
 
 // HR
 var hr = builder
-    .AddProject<Projects.Demo_WebApi_HR>("hr-api")
+    .AddDotnetProject(
+        "hr-api",
+        "../../../Presentation/Apis/Demo.WebApi.HR/Demo.WebApi.HR.csproj")
     .WithReference(serviceBus)
     .WaitFor(serviceBus);
 
 // IT
 var it = builder
-    .AddProject<Projects.Demo_WebApi_IT>("it-api")
+    .AddDotnetProject(
+        "it-api",
+        "../../../Presentation/Apis/Demo.WebApi.IT/Demo.WebApi.IT.csproj")
     .WithReference(serviceBus)
     .WaitFor(serviceBus);
 
 // Operations
 var operations = builder
-    .AddProject<Projects.Demo_WebApi_Operations>("operations-api")
+    .AddDotnetProject(
+        "operations-api",
+        "../../../Presentation/Apis/Demo.WebApi.Operations/Demo.WebApi.Operations.csproj")
     .WithReference(serviceBus)
     .WaitFor(serviceBus);
 
 // Web frontend
-builder.AddProject<Projects.Demo_Host_Aspire_Web>("webfrontend")
+builder
+    .AddDotnetProject(
+        "webfrontend",
+        "../../../Presentation/Demo.Host.Aspire.Web/Demo.Host.Aspire.Web.csproj")
     .WithReference(identity)
     .WithReference(finance)
     .WithReference(hr)

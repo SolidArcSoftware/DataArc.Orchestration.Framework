@@ -11,7 +11,7 @@ builder.AddServiceDefaults();
 builder.Services.AddOpenApi();
 
 // Auth Module
-builder.Services.AddAuthModule(builder.Configuration);
+builder.Services.AddIdentityModule(builder.Configuration);
 
 // Azure Service Bus
 builder.AddAzureServiceBusClient(

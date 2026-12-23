@@ -13,7 +13,7 @@ namespace Demo.WebApi.HR.Endpoints
                 "/api/hr/onboarding",
                 async (
                     [FromServices] IEmployeeOnboardingService employeeOnboardingService,
-                    [FromBody] OnboardEmployeeRequestDto onboardEmployeeRequest) =>
+                    [FromBody] EmployeeOnboardingRequestDto onboardEmployeeRequest) =>
                 {
                     var response =
                         await employeeOnboardingService.OnboardEmployeeAsync(

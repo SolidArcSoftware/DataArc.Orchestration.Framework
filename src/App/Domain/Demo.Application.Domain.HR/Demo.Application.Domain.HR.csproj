@@ -7,13 +7,11 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="NewFolder\**" />
-    <EmbeddedResource Remove="NewFolder\**" />
-    <None Remove="NewFolder\**" />
+    <ProjectReference Include="..\Demo.Application.Domain.SharedKernel\Demo.Application.Domain.SharedKernel.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Demo.Application.Domain.SharedKernel\Demo.Application.Domain.SharedKernel.csproj" />
+    <Folder Include="Enums\" />
   </ItemGroup>
 
 </Project>
