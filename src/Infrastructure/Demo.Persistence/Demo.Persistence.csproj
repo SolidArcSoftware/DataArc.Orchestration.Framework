@@ -11,8 +11,20 @@
 
   <ItemGroup>
     <Compile Remove="Database\Creator\**" />
+    <Compile Remove="Modules\Auth\**" />
+    <Compile Remove="Utils\**" />
     <EmbeddedResource Remove="Database\Creator\**" />
+    <EmbeddedResource Remove="Modules\Auth\**" />
+    <EmbeddedResource Remove="Utils\**" />
     <None Remove="Database\Creator\**" />
+    <None Remove="Modules\Auth\**" />
+    <None Remove="Utils\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Database\DBContexts\AuthDbContext.cs" />
+    <Compile Remove="Database\DBModels\AuthRole.cs" />
+    <Compile Remove="Database\DBModels\AuthUser.cs" />
   </ItemGroup>
 
   <ItemGroup>

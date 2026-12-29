@@ -11,12 +11,27 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Endpoints\HR\**" />
+    <Compile Remove="Swagger\Filters\**" />
+    <Content Remove="Endpoints\HR\**" />
+    <Content Remove="Swagger\Filters\**" />
+    <EmbeddedResource Remove="Endpoints\HR\**" />
+    <EmbeddedResource Remove="Swagger\Filters\**" />
+    <None Remove="Endpoints\HR\**" />
+    <None Remove="Swagger\Filters\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\App\Demo.Application.Modules\Demo.Application.Modules.csproj" />
+    <ProjectReference Include="..\..\App\Modules\Demo.Application.Modules.Auth\Demo.Application.Modules.Auth.csproj" />
     <ProjectReference Include="..\..\Host\Demo.Host.Aspire\Demo.Host.Aspire.ServiceDefaults\Demo.Host.Aspire.ServiceDefaults.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Swagger\" />
   </ItemGroup>
 
 </Project>

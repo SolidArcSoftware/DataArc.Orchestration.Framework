@@ -1,15 +1,7 @@
 using DataArc.EntityFrameworkCore;
 
 using Demo.Application.Modules.Auth;
-using Demo.Application.Modules.Finance;
-using Demo.Application.Modules.HR;
-using Demo.Application.Modules.IT;
-using Demo.Application.Modules.Operations;
-using Demo.Persistence.Database;
-using Demo.Persistence.Database.Seeder;
 using Demo.WebApi.Endpoints.Auth;
-using Demo.WebApi.Endpoints.HR;
-using Demo.WebApi.Swagger;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -24,7 +16,7 @@ builder.Services.AddEndpointsApiExplorer();
 
 builder.Services.AddSwaggerGen(options =>
 {
-    options.SchemaFilter<OnboardEmployeeRequestExampleSchemaFilter>();
+    //options.SchemaFilter<OnboardEmployeeRequestExampleSchemaFilter>();
 });
 
 // DataArc.
@@ -32,12 +24,12 @@ builder.Services.AddDataArcCore();
 
 // Application modules.
 builder.Services.AddIdentityModule(builder.Configuration);
-builder.Services.AddHRModule(builder.Configuration);
-builder.Services.AddFinanceModule(builder.Configuration);
-builder.Services.AddITModule(builder.Configuration);
-builder.Services.AddOperationsModule(builder.Configuration);
+//builder.Services.AddHRModule(builder.Configuration);
+//builder.Services.AddFinanceModule(builder.Configuration);
+//builder.Services.AddITModule(builder.Configuration);
+//builder.Services.AddOperationsModule(builder.Configuration);
 
-builder.Services.AddSeederRegistration();
+//builder.Services.AddSeederRegistration();
 
 var app = builder.Build();
 
@@ -47,13 +39,13 @@ var app = builder.Build();
  * The database schema must already exist from the supplied
  * setup script before the application is started.
  */
-using (var scope = app.Services.CreateScope())
-{
-    var databaseSeeder =
-        scope.ServiceProvider.GetRequiredService<IDatabaseSeeder>();
+//using (var scope = app.Services.CreateScope())
+//{
+//    var databaseSeeder =
+//        scope.ServiceProvider.GetRequiredService<IDatabaseSeeder>();
 
-    await databaseSeeder.SeedDatabaseAsync();
-}
+//    await databaseSeeder.SeedDatabaseAsync();
+//}
 
 app.UseExceptionHandler();
 
@@ -69,7 +61,7 @@ app.UseHttpsRedirection();
  * Demo API endpoints.
  */
 app.MapAuthEndpoints();
-app.MapHREndpoints();
+//app.MapHREndpoints();
 
 // Aspire health / liveness endpoints.
 app.MapDefaultEndpoints();

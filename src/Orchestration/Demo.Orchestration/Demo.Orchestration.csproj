@@ -10,16 +10,18 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Auth\**" />
+    <EmbeddedResource Remove="Auth\**" />
+    <None Remove="Auth\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="DataArc.OrchestrationFramework" Version="2.0.1" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\..\App\Demo.Application.Features\Demo.Application.Features.csproj" />
     <ProjectReference Include="..\..\Infrastructure\Demo.Persistence\Demo.Persistence.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Auth\Observers\" />
   </ItemGroup>
 
 </Project>
