@@ -14,4 +14,8 @@
     <ProjectReference Include="..\..\..\Presentation\Demo.WebApi\Demo.WebApi.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="YamlDotNet" Version="18.1.2" />
+  </ItemGroup>
+
 </Project>
