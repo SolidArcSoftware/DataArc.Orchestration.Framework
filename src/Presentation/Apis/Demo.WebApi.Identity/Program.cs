@@ -1,5 +1,3 @@
-using Microsoft.Extensions.Azure;
-
 using Demo.Modules.Identity;
 using Demo.WebApi.Identity.Endpoints;
 
@@ -14,13 +12,7 @@ builder.Services.AddOpenApi();
 builder.Services.AddIdentityModule(builder.Configuration);
 
 // Azure Service Bus
-builder.AddAzureServiceBusClient(
-    "messaging",
-    configureClientBuilder: clientBuilder =>
-        clientBuilder.ConfigureOptions(options =>
-        {
-            options.EnableCrossEntityTransactions = true;
-        }));
+builder.AddAzureServiceBusClient("messaging");
 
 var app = builder.Build();
 
@@ -34,4 +26,5 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.MapAuthEndpoints();
-await app.RunAsync();
+
+app.Run();

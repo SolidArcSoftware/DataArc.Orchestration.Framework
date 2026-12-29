@@ -13,7 +13,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Infrastructure\Persistence\Demo.Persistence.Operations\Demo.Persistence.Operations.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\Demo.Infrastructure.Operations\Demo.Infrastructure.Operations.csproj" />
+    <ProjectReference Include="..\..\Orchestration\Demo.Orchestration.Operations\Demo.Orchestration.Operations.csproj" />
   </ItemGroup>
 
 </Project>

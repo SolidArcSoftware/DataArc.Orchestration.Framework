@@ -28,7 +28,7 @@ namespace Demo.Infrastructure.HR.Persistence.Repositories
                   {
                       employee.Id,
                       employee.OnBoardingStatus,
-                      employee.IsArchived
+                      employee.IsArchived,
                   })
                   .FirstOrDefaultAsync();
 

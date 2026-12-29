@@ -1,13 +1,14 @@
 ﻿using DataArc.Observer;
 using DataArc.Orchestrator;
+using DataArc.Orchestrator.AzureServiceBus;
+
 using Microsoft.Extensions.DependencyInjection;
 
 using Demo.Application.Features.HR.UseCases.EmployeeOnboarding.Ports;
 using Demo.Orchestration.HR.UseCases.EmployeeOnboarding.Adapters;
-using Demo.Orchestration.HR.UseCases.EmployeeOnboarding.Messaging;
+
 using Demo.Orchestration.HR.UseCases.EmployeeOnboarding.Observability;
 using Demo.Orchestration.HR.UseCases.EmployeeOnboarding.Orchestrators;
-
 
 namespace Demo.Orchestration.HR
 {
@@ -15,9 +16,7 @@ namespace Demo.Orchestration.HR
     {
         public static IServiceCollection AddHROrchestration(this IServiceCollection services)
         {
-            // HR Employee Onboarding Use Case Orchestration
             services.AddScoped<IEmployeeOnboardingOrchestrationPort, EmployeeOnboardingAdapter>();
-            services.AddHostedService<EmployeeOnboardingResponseListener>();
 
             services.AddDataArcOrchestrator(orchestrators =>
             {
@@ -31,7 +30,12 @@ namespace Demo.Orchestration.HR
                 observers.Add<EmployeeOnboardingAcceptedEventObserver>();
             });
 
-            // HR ... Next Use Case Port & Adapters
+            services.AddDataArcAzureServiceBusOrchestrator(orchestrators =>
+            {
+                orchestrators.Add<EmployeeResolutionOrchestrator>(
+                    "employee-resolution-requested",
+                    "hr");
+            });
 
             return services;
         }

@@ -25,7 +25,9 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\App\Features\Demo.Application.Features.IT\Demo.Application.Features.IT.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\Demo.Infrastructure.IT\Demo.Infrastructure.IT.csproj" />
     <ProjectReference Include="..\..\Orchestration\Demo.Orchestration.IT\Demo.Orchestration.IT.csproj" />
+    <ProjectReference Include="..\..\Orchestration\Demo.Orchestration.Operations\Demo.Orchestration.Operations.csproj" />
   </ItemGroup>
 
 </Project>

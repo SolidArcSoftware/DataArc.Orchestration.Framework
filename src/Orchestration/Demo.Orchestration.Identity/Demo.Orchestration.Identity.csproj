@@ -9,30 +9,38 @@
   <ItemGroup>
     <Compile Remove="Adapters\**" />
     <Compile Remove="Ports\**" />
+    <Compile Remove="UseCases\EmployeeOnboarding\Adapters\**" />
+    <Compile Remove="UseCases\EmployeeOnboarding\Messaging\**" />
+    <Compile Remove="UseCases\EmployeeOnboarding\Observability\**" />
     <EmbeddedResource Remove="Adapters\**" />
     <EmbeddedResource Remove="Ports\**" />
+    <EmbeddedResource Remove="UseCases\EmployeeOnboarding\Adapters\**" />
+    <EmbeddedResource Remove="UseCases\EmployeeOnboarding\Messaging\**" />
+    <EmbeddedResource Remove="UseCases\EmployeeOnboarding\Observability\**" />
     <None Remove="Adapters\**" />
     <None Remove="Ports\**" />
+    <None Remove="UseCases\EmployeeOnboarding\Adapters\**" />
+    <None Remove="UseCases\EmployeeOnboarding\Messaging\**" />
+    <None Remove="UseCases\EmployeeOnboarding\Observability\**" />
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Remove="UseCases\EmployeeOnboarding\Adapters\EmployeeOnboardingOrchestrationAdapter.cs" />
+    <Compile Remove="UseCases\EmployeeOnboarding\Orchestrators\EmployeeOnboardingOrchestrator.cs" />
     <Compile Remove="UseCases\EmployeeOnboarding\Orchestrators\EmployeeOnboardingOrchestrator.old..cs" />
     <Compile Remove="UseCases\EmployeeOnboarding\Orchestrators\EmployeeOnboardingPreparationOrchestrator.cs" />
     <Compile Remove="UseCases\EmployeeOnboarding\Orchestrators\EmployeeOnboardingPreparationOrchestrator.old.cs" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Azure.Messaging.ServiceBus" Version="7.21.0" />
     <PackageReference Include="DataArc.OrchestrationFramework" Version="2.0.1" />
-    <PackageReference Include="Microsoft.Extensions.Azure" Version="1.14.1" />
+    <PackageReference Include="DataArc.Orchestrator.AzureServiceBus" Version="1.0.0" />
   </ItemGroup>
+  
   <ItemGroup>
     <ProjectReference Include="..\..\App\Features\Demo.Application.Features.Identity\Demo.Application.Features.Identity.csproj" />
     <ProjectReference Include="..\..\Infrastructure\Demo.Infrastructure.Identity\Demo.Infrastructure.Identity.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="UseCases\EmployeeOnboarding\Adapters\" />
     <Folder Include="UseCases\UserImports\Observability\Telemetry\" />
   </ItemGroup>
 

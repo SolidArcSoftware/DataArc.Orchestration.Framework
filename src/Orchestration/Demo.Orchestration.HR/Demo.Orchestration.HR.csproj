@@ -16,13 +16,22 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Azure.Messaging.ServiceBus" Version="7.21.0" />
+    <Compile Remove="UseCases\EmployeeOnboarding\Messaging\EmployeeOnboardingResponseListener.cs" />
+    <Compile Remove="UseCases\EmployeeOnboarding\Messaging\EmployeeResolutionMessageListener.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="DataArc.OrchestrationFramework" Version="2.0.1" />
+    <PackageReference Include="DataArc.Orchestrator.AzureServiceBus" Version="1.0.0" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\..\App\Features\Demo.Application.Features.HR\Demo.Application.Features.HR.csproj" />
     <ProjectReference Include="..\..\Infrastructure\Demo.Infrastructure.HR\Demo.Infrastructure.HR.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="UseCases\EmployeeOnboarding\Messaging\" />
   </ItemGroup>
 
 </Project>

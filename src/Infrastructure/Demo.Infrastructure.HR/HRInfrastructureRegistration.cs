@@ -7,7 +7,6 @@ using Demo.Application.Domain.HR.Repositories;
 
 using Demo.Infrastructure.HR.Persistence.DbContexts;
 using Demo.Infrastructure.HR.Persistence.Repositories;
-using Demo.Infrastructure.HR.Messaging;
 
 namespace Demo.Infrastructure.HR
 {
@@ -17,21 +16,12 @@ namespace Demo.Infrastructure.HR
             this IServiceCollection services,
             ConfigurationManager configurationManager)
         {
-            services.AddDbContextFactory<HrDbContext>(
-                options =>
-                    options.UseSqlServer(
-                        configurationManager.GetConnectionString(
-                            "SASHRDb")),
-                ServiceLifetime.Scoped);
+            services.AddDbContextFactory<HrDbContext>(options => options.UseSqlServer(configurationManager.GetConnectionString("SASHRDb")));
 
             // HR Logging
             services.AddLogging();
 
-            // HR Messaging
-            services.AddSingleton<HROrchestrationRequestReply>();
-
             // HR Repositories
-            // TODO: We might not need repos at all...
             services.TryAddScoped<IHRRepository, HrRepository>();
 
             return services;

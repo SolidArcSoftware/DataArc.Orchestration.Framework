@@ -3,11 +3,10 @@
 using Microsoft.EntityFrameworkCore;
 using DataArc.EntityFrameworkCore;
 
-using Demo.Infrastructure.Identity.Seeding;
-using Demo.Infrastructure.Identity.DbContextst;
-
 using Demo.Application.Features.Identity.UseCases.UserImports.Orchestration.Input;
 using Demo.Application.Features.Identity.UseCases.UserImports.Orchestration.Output;
+using Demo.Infrastructure.Identity.Persistence.Seeding;
+using Demo.Infrastructure.Identity.Persistence.DbContexts;
 
 
 namespace Demo.Orchestration.Identity.UseCases.UserImports.Orchestrators

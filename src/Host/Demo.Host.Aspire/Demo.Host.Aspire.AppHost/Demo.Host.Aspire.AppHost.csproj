@@ -10,20 +10,15 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\Presentation\Apis\Demo.WebApi.Finance\Demo.WebApi.Finance.csproj" />
-    <ProjectReference Include="..\..\..\Presentation\Apis\Demo.WebApi.HR\Demo.WebApi.HR.csproj" />
-    <ProjectReference Include="..\..\..\Presentation\Apis\Demo.WebApi.Identity\Demo.WebApi.Identity.csproj" />
-    <ProjectReference Include="..\..\..\Presentation\Apis\Demo.WebApi.IT\Demo.WebApi.IT.csproj" />
-    <ProjectReference Include="..\..\..\Presentation\Apis\Demo.WebApi.Operations\Demo.WebApi.Operations.csproj" />
-    <ProjectReference Include="..\..\..\Presentation\Demo.Host.Aspire.Web\Demo.Host.Aspire.Web.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
     <PackageReference Include="Aspire.Hosting.AppHost" Version="17.0.0" />
     <PackageReference Include="Aspire.Hosting.Dotnet" Version="17.0.0" />
     <PackageReference Include="Aspire.Hosting.Azure.ServiceBus" Version="17.0.0" />
     <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
     <PackageReference Include="YamlDotNet" Version="18.1.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Presentation\Demo.Host.Aspire.Web\Demo.Host.Aspire.Web.csproj" />
   </ItemGroup>
 
 </Project>

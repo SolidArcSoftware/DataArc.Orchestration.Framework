@@ -1,6 +1,7 @@
-﻿using Azure.Messaging.ServiceBus;
-using Microsoft.Extensions.Hosting;
+﻿using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+
+using Azure.Messaging.ServiceBus;
 
 using Demo.Infrastructure.HR.Messaging;
 
@@ -10,12 +11,12 @@ namespace Demo.Orchestration.HR.UseCases.EmployeeOnboarding.Messaging
         : IHostedService, IAsyncDisposable
     {
         private readonly ServiceBusProcessor _processor;
-        private readonly HROrchestrationRequestReply _requestReply;
+        private readonly HRMessagingRequestReply _requestReply;
         private readonly ILogger<EmployeeOnboardingResponseListener> _logger;
 
         public EmployeeOnboardingResponseListener(
             ServiceBusClient client,
-            HROrchestrationRequestReply requestReply,
+            HRMessagingRequestReply requestReply,
             ILogger<EmployeeOnboardingResponseListener> logger)
         {
             _requestReply = requestReply;

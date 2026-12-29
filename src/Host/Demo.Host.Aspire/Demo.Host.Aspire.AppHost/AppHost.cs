@@ -5,21 +5,38 @@ var serviceBus = builder
     .AddAzureServiceBus("messaging")
     .RunAsEmulator();
 
-// Topics and subscriptions
+// Identity - User Resolution
 var userResolutionRequestedTopic = serviceBus
     .AddServiceBusTopic("user-resolution-requested");
 
 userResolutionRequestedTopic.AddServiceBusSubscription("identity");
 
-// Response queue
+// HR - Employee Resolution
+var employeeResolutionRequestedTopic = serviceBus
+    .AddServiceBusTopic("employee-resolution-requested");
+
+employeeResolutionRequestedTopic.AddServiceBusSubscription("hr");
+
+// Finance - Payroll Resolution
+var payrollResolutionRequestedTopic = serviceBus
+    .AddServiceBusTopic("payroll-resolution-requested");
+
+payrollResolutionRequestedTopic.AddServiceBusSubscription("finance");
+
+// IT - Access Resolution
+var accessResolutionRequestedTopic = serviceBus
+    .AddServiceBusTopic("access-resolution-requested");
+
+accessResolutionRequestedTopic.AddServiceBusSubscription("it");
+
+// Operations - Onboarding Task Resolution
+var onboardingTaskResolutionRequestedTopic = serviceBus
+    .AddServiceBusTopic("onboarding-task-resolution-requested");
+
+onboardingTaskResolutionRequestedTopic.AddServiceBusSubscription("operations");
+
+// HR - Response Queue
 serviceBus.AddServiceBusQueue("employee-onboarding-response");
-
-//var employeeCreatedTopic = serviceBus
-//    .AddServiceBusTopic("employee-oboarded");
-
-//employeeCreatedTopic.AddServiceBusSubscription("finance");
-//employeeCreatedTopic.AddServiceBusSubscription("it");
-//employeeCreatedTopic.AddServiceBusSubscription("operations");
 
 // Identity
 var identity = builder

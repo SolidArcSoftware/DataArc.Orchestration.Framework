@@ -1,24 +1,23 @@
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
-
 using DataArc.Core;
 using DataArc.EntityFrameworkCore;
-
+using Demo.Infrastructure.Finance.Persistence.DbContexts;
+using Demo.Infrastructure.Finance.Persistence.DbModels;
 using Demo.Infrastructure.HR.Persistence.DbContexts;
 using Demo.Infrastructure.HR.Persistence.DbModels;
-using Demo.Infrastructure.Identity.DbContextst;
-
+using Demo.Infrastructure.Identity.Persistence.DbContexts;
+using Demo.Infrastructure.Identity.Persistence.DbModels;
+using Demo.Infrastructure.IT.Persistence.DbContexts;
+using Demo.Infrastructure.IT.Persistence.DbModels;
+using Demo.Infrastructure.Operations.Persistence.DbContexts;
+using Demo.Infrastructure.Operations.Persistence.DbModels;
 using Demo.Modules.Finance;
 using Demo.Modules.HR;
 using Demo.Modules.Identity;
 using Demo.Modules.IT;
 using Demo.Modules.Operations;
-
-using Demo.Persistence.Finance.DbContexts;
-using Demo.Persistence.IT.DbContexts;
-using Demo.Persistence.Operations.DbContexts;
-using Demo.Infrastructure.Identity.DbModels;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 
 
 namespace Demo.Integration.Tests.Database
@@ -108,12 +107,33 @@ namespace Demo.Integration.Tests.Database
             var hrDbContextFactory =
                 ServiceProvider.GetRequiredService<IDbContextFactory<HrDbContext>>();
 
+            var financeDbContextFactory =
+                ServiceProvider.GetRequiredService<IDbContextFactory<FinanceDbContext>>();
+
+            var itDbContextFactory =
+                ServiceProvider.GetRequiredService<IDbContextFactory<ItDbContext>>();
+
+            var operationsDbContextFactory =
+                ServiceProvider.GetRequiredService<IDbContextFactory<OperationsDbContext>>();
+
             await using var authDbContext =
                 await authDbContextFactory.CreateDbContextAsync();
 
             await using var hrDbContext =
                 await hrDbContextFactory.CreateDbContextAsync();
 
+            await using var financeDbContext =
+                await financeDbContextFactory.CreateDbContextAsync();
+
+            await using var itDbContext =
+                await itDbContextFactory.CreateDbContextAsync();
+
+            await using var operationsDbContext =
+                await operationsDbContextFactory.CreateDbContextAsync();
+
+            var now = DateTimeOffset.UtcNow;
+
+            // Identity
             var user = new AuthUser
             {
                 UserName = "integration.employee@solidarcsoftware.com",
@@ -124,8 +144,10 @@ namespace Demo.Integration.Tests.Database
             };
 
             authDbContext.Set<AuthUser>().Add(user);
+
             await authDbContext.SaveChangesAsync();
 
+            // HR - Employer and Department
             var employer = new Employer
             {
                 Name = "SolidArcSoftware",
@@ -142,6 +164,79 @@ namespace Demo.Integration.Tests.Database
             hrDbContext.Set<Department>().Add(department);
 
             await hrDbContext.SaveChangesAsync();
+
+            // HR - Employee
+            var employee = new Employee
+            {
+                UserId = user.Id,
+                EmployerId = employer.Id,
+                Salary = 95000.00m,
+                IsArchived = false,
+                CreatedUtc = now.UtcDateTime,
+                LastUpdatedUtc = now,
+                Notes = "Integration test employee onboarding",
+                OnBoardingStatus = "Completed",
+                Rating = 0
+            };
+
+            hrDbContext.Set<Employee>().Add(employee);
+
+            await hrDbContext.SaveChangesAsync();
+
+            // HR - Employee Department
+            var employeeDepartment = new EmployeeDepartment
+            {
+                EmployeeId = employee.Id,
+                DepartmentId = department.Id
+            };
+
+            hrDbContext.Set<EmployeeDepartment>().Add(employeeDepartment);
+
+            await hrDbContext.SaveChangesAsync();
+
+            // Finance - Payroll Record
+            var payrollRecord = new PayrollRecord
+            {
+                EmployeeId = employee.Id,
+                AnnualSalary = employee.Salary,
+                CurrencyCode = "USD",
+                IsActive = true,
+                CreatedOnUtc = now
+            };
+
+            financeDbContext.Set<PayrollRecord>().Add(payrollRecord);
+
+            await financeDbContext.SaveChangesAsync();
+
+            // IT - Access Request
+            var accessRequest = new AccessRequest
+            {
+                EmployeeId = employee.Id,
+                EmailAddress = user.Email!,
+                AccessLevel = "Standard",
+                RequestStatus = "Requested",
+                RequestedOnUtc = now,
+                CompletedOnUtc = null
+            };
+
+            itDbContext.Set<AccessRequest>().Add(accessRequest);
+
+            await itDbContext.SaveChangesAsync();
+
+            // Operations - Onboarding Task
+            var onboardingTask = new OnboardingTask
+            {
+                EmployeeId = employee.Id,
+                TaskName = "Complete employee onboarding",
+                TaskStatus = "Created",
+                CreatedOnUtc = now,
+                DueDateUtc = now.AddMonths(1),
+                CompletedOnUtc = null
+            };
+
+            operationsDbContext.Set<OnboardingTask>().Add(onboardingTask);
+
+            await operationsDbContext.SaveChangesAsync();
         }
     }
 }

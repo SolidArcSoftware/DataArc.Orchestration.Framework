@@ -1,36 +1,99 @@
-﻿using Azure.Messaging.ServiceBus;
-using DataArc.Orchestrator;
-
-using Demo.Infrastructure.HR.Messaging;
+﻿using DataArc.Orchestrator;
+using DataArc.Orchestrator.AzureServiceBus;
 
 using Demo.Application.Features.HR.UseCases.EmployeeOnboarding.Orchestration.Input;
 using Demo.Application.Features.HR.UseCases.EmployeeOnboarding.Orchestration.Ouput;
 
 namespace Demo.Orchestration.HR.UseCases.EmployeeOnboarding.Orchestrators
 {
-    public class EmployeeOnboardingPreparationOrchestrator : Orchestrator<EmployeeOnboardingPreparationInput, EmployeeOnboardingPreparationOutput>
+    public class EmployeeOnboardingPreparationOrchestrator(IOrchestrator orchestrator)
+        : Orchestrator<EmployeeOnboardingPreparationInput, EmployeeOnboardingPreparationOutput>
     {
-        private readonly ServiceBusSender _sender;
-        private readonly HROrchestrationRequestReply _requestReply;
-
-        public EmployeeOnboardingPreparationOrchestrator(
-            ServiceBusSender sender,
-            HROrchestrationRequestReply requestReply)
-        {
-            _sender = sender;
-            _requestReply = requestReply;
-        }
-
         public override async Task<EmployeeOnboardingPreparationOutput> ExecuteAsync(
             EmployeeOnboardingPreparationInput input,
             EmployeeOnboardingPreparationOutput output)
         {
-            var identityOutput = await _requestReply.RequestAsync<EmployeeOnboardingPreparationOutput>(_sender, input);
+            const string responseQueue = "employee-onboarding-response";
 
-            output.UserExists = identityOutput.UserExists;
-            output.UserId = identityOutput.UserId;
-            output.UserName = identityOutput.UserName;
-            output.EmailAddress = identityOutput.EmailAddress;
+            // Resolve user from Identity
+            var user = await orchestrator
+                .OrchestrateServiceBusMessageAsync<UserResolutionOutput>(
+                    new MessageInput
+                    {
+                        Destination = "user-resolution-requested",
+                        ReplyTo = responseQueue,
+                        Payload = new UserResolutionInput
+                        {
+                            UserName = input.UserName
+                        }
+                    });
+
+            output.UserExists = user.UserId > 0;
+            output.UserId = user.UserId;
+            output.UserName = user.UserName;
+            output.EmailAddress = user.EmailAddress;
+
+            // Resolve employee from HR
+            var employee = await orchestrator
+                .OrchestrateServiceBusMessageAsync<EmployeeResolutionOutput>(
+                    new MessageInput
+                    {
+                        Destination = "employee-resolution-requested",
+                        ReplyTo = responseQueue,
+                        Payload = new EmployeeResolutionInput
+                        {
+                            UserId = user.UserId
+                        }
+                    });
+
+            output.EmployeeId = employee.EmployeeId;
+            output.OnBoardingStatus = employee.OnBoardingStatus;
+            output.IsArchived = employee.IsArchived;
+
+            // Resolve Access Request from IT
+            var accessRequest = await orchestrator
+                .OrchestrateServiceBusMessageAsync<AccessResolutionRequestOutput>(
+                    new MessageInput
+                    {
+                        Destination = "access-resolution-requested",
+                        ReplyTo = responseQueue,
+                        Payload = new AccessResolutionRequestInput
+                        {
+                            EmployeeId = employee.EmployeeId
+                        }
+                    });
+
+            output.AccessRequestExists = accessRequest.EmployeeId > 0;
+
+            // Resolve Onboarding Task from Operations
+            var onboardingTask = await orchestrator
+                .OrchestrateServiceBusMessageAsync<OnboardingTaskResolutionOutput>(
+                    new MessageInput
+                    {
+                        Destination = "onboarding-task-resolution-requested",
+                        ReplyTo = responseQueue,
+                        Payload = new OnboardingTaskResolutiontInput
+                        {
+                            EmployeeId = employee.EmployeeId
+                        }
+                    });
+
+            output.OnboardingTaskExists = onboardingTask.EmployeeId > 0;
+
+            // Resolve Payroll Record from Finance
+            var payrollRecord = await orchestrator
+                .OrchestrateServiceBusMessageAsync<PayRollRecordResolutionOutput>(
+                    new MessageInput
+                    {
+                        Destination = "payroll-resolution-requested",
+                        ReplyTo = responseQueue,
+                        Payload = new PayrollRecordResolutiontInput
+                        {
+                            EmployeeId = employee.EmployeeId
+                        }
+                    });
+
+            output.PayrollRecordExists = payrollRecord.EmployeeId > 0;
 
             return output;
         }

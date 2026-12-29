@@ -6,4 +6,14 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\..\App\Features\Demo.Application.Features.Operations\Demo.Application.Features.Operations.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\Demo.Infrastructure.Operations\Demo.Infrastructure.Operations.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="DataArc.OrchestrationFramework" Version="2.0.1" />
+    <PackageReference Include="DataArc.Orchestrator.AzureServiceBus" Version="1.0.0" />
+  </ItemGroup>
+
 </Project>

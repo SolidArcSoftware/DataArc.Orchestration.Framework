@@ -1,6 +1,8 @@
-﻿using Demo.Persistence.Modules.Operations;
-using Microsoft.Extensions.Configuration;
+﻿using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+
+using Demo.Infrastructure.Operations;
+using Demo.Orchestration.Operations;
 
 namespace Demo.Modules.Operations
 {
@@ -8,8 +10,13 @@ namespace Demo.Modules.Operations
     {
         public static IServiceCollection AddOperationsModule(this IServiceCollection services, ConfigurationManager configurationManager)
         {
-            // Operations Persistence
-            services.AddOperationsPersistence(configurationManager);
+            // Operations features
+
+            // Operations Infrastructure
+            services.AddOperationsInfrastructure(configurationManager);
+
+            // Operations Orchestration
+            services.AddOperationsOrchestration();
 
             return services;
         }

@@ -14,6 +14,14 @@ namespace Demo.Application.Domain.HR.UseCases.EmployeeOnboarding.Policies
                     "Onboarding policy context was null");
             }
 
+            if (!context.Employee.UserExists)
+            {
+                return PolicyResult.Fail(
+                    "Employee onboarding cannot be completed because the selected identity user could not be found.",
+                    new EmployeeOnboardingRejectedEvent(
+                        "The selected identity user could not be found"));
+            }
+
             if (context.Employee.IsOnboarded)
             {
                 return PolicyResult.Fail(
@@ -28,6 +36,14 @@ namespace Demo.Application.Domain.HR.UseCases.EmployeeOnboarding.Policies
                     "Employee onboarding cannot be completed because an employee already exists for the selected identity user.",
                     new EmployeeOnboardingRejectedEvent(
                         "An employee already exists for the selected identity user"));
+            }
+
+            if (context.Employee.HasExistingOnboardingRecords)
+            {
+                return PolicyResult.Fail(
+                    "Employee onboarding cannot be completed because onboarding records already exist.",
+                    new EmployeeOnboardingRejectedEvent(
+                        "Existing employee onboarding records were found"));
             }
 
             return PolicyResult.Success(

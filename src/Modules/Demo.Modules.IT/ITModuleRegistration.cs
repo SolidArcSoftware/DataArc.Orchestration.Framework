@@ -1,6 +1,8 @@
-﻿using Demo.Persistence.IT;
-using Microsoft.Extensions.Configuration;
+﻿using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+
+using Demo.Infrastructure.IT;
+using Demo.Orchestration.IT;
 
 namespace Demo.Modules.IT
 {
@@ -8,8 +10,14 @@ namespace Demo.Modules.IT
     {
         public static IServiceCollection AddITModule(this IServiceCollection services, ConfigurationManager configurationManager)
         {
-            // IT Persistence
-            services.AddITPersistence(configurationManager);
+            // IT Features
+
+            // IT Infrastructure
+            services.AddITInfrastructure(configurationManager);
+
+            // IT Orchestration
+            services.AddITOrchestration();
+
             return services;
         }
     }

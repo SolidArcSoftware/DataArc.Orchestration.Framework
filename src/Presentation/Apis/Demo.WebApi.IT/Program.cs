@@ -1,3 +1,5 @@
+using Demo.Modules.IT;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.AddServiceDefaults();
@@ -6,6 +8,7 @@ builder.AddServiceDefaults();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
+builder.Services.AddITModule(builder.Configuration);
 builder.AddAzureServiceBusClient("messaging");
 
 var app = builder.Build();

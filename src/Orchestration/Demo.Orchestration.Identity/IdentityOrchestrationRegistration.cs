@@ -1,9 +1,10 @@
 ﻿using DataArc.Orchestrator;
+using DataArc.Orchestrator.AzureServiceBus;
 using Microsoft.Extensions.DependencyInjection;
 
-using Demo.Application.Features.Identity.UseCases.EmployeeOnboarding.Ports;
-
 using Demo.Application.Features.Identity.UseCases.UserImports.Ports;
+using Demo.Orchestration.Identity.UseCases.EmployeeOnboarding.Orchestrators;
+
 using Demo.Orchestration.Identity.UseCases.UserImports.Adapters;
 using Demo.Orchestration.Identity.UseCases.UserImports.Orchestrators;
 
@@ -15,13 +16,17 @@ namespace Demo.Orchestration.Identity
         {
             services.AddDataArcOrchestrator(orchestrators => {
                 orchestrators.Add<ImportUsersDataOrchestrator>();
-                //orchestrators.Add<UserResolutionOrchestrator>();
             });
 
             // Auth Orchestration Port & Adapters
             services.AddScoped<IUserImportsOrchestrationPort, UserImportsOrchestrationAdapter>();
-            //services.AddScoped<IEmployeeOnboardingOrchestrationPort, EmployeeOnboardingOrchestrationAdapter>();
 
+            services.AddDataArcAzureServiceBusOrchestrator(orchestrators =>
+            {
+                orchestrators.Add<UserResolutionOrchestrator>(
+                    "user-resolution-requested",
+                    "identity");
+            });
 
             return services;
         }

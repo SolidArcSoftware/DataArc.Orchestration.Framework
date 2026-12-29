@@ -10,12 +10,21 @@
     <Compile Remove="Observers\**" />
     <Compile Remove="Orchestrators\**" />
     <Compile Remove="Ports\**" />
+    <Compile Remove="UseCases\EmployeeOnboarding\Adapters\**" />
+    <Compile Remove="UseCases\EmployeeOnboarding\Messaging\**" />
+    <Compile Remove="UseCases\EmployeeOnboarding\Observability\**" />
     <EmbeddedResource Remove="Observers\**" />
     <EmbeddedResource Remove="Orchestrators\**" />
     <EmbeddedResource Remove="Ports\**" />
+    <EmbeddedResource Remove="UseCases\EmployeeOnboarding\Adapters\**" />
+    <EmbeddedResource Remove="UseCases\EmployeeOnboarding\Messaging\**" />
+    <EmbeddedResource Remove="UseCases\EmployeeOnboarding\Observability\**" />
     <None Remove="Observers\**" />
     <None Remove="Orchestrators\**" />
     <None Remove="Ports\**" />
+    <None Remove="UseCases\EmployeeOnboarding\Adapters\**" />
+    <None Remove="UseCases\EmployeeOnboarding\Messaging\**" />
+    <None Remove="UseCases\EmployeeOnboarding\Observability\**" />
   </ItemGroup>
 
   <ItemGroup>
@@ -24,10 +33,12 @@
 
   <ItemGroup>
     <PackageReference Include="DataArc.OrchestrationFramework" Version="2.0.1" />
+    <PackageReference Include="DataArc.Orchestrator.AzureServiceBus" Version="1.0.0" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Infrastructure\Persistence\Demo.Persistence.IT\Demo.Persistence.IT.csproj" />
+    <ProjectReference Include="..\..\App\Domain\Demo.Application.Domain.IT\Demo.Application.Domain.IT.csproj" />
+    <ProjectReference Include="..\..\App\Features\Demo.Application.Features.IT\Demo.Application.Features.IT.csproj" />
   </ItemGroup>
 
 </Project>

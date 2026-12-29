@@ -28,23 +28,51 @@ namespace Demo.Application.Features.HR.UseCases.EmployeeOnboarding.Services
 
         public async Task<EmployeeOnboardingResponseDto> OnboardEmployeeAsync(EmployeeOnboardingRequestDto request)
         {
+            /*
+             * Gather the persisted state required to evaluate the
+             * employee onboarding policy.
+             *
+             * The preparation orchestration discovers facts across the
+             * participating persistence boundaries. It does not decide
+             * whether the onboarding request is allowed.
+             */
             var preparedEmployee =
                 await _employeeOnboardingOrchestrationPort.PrepareEmployeeOnboardingAsync(
                     new EmployeeOnboardingPreparationInput
                     {
-                        UserName = request.UserName,
+                        UserName = request.UserName
                     });
 
+            /*
+             * Translate the prepared persistence state into the rich
+             * domain value used by the onboarding policy.
+             *
+             * The policy owns the business decision. The service only
+             * coordinates the prepared state, policy evaluation and
+             * subsequent orchestration.
+             */
             var policyContext =
-               new EmployeeOnboardingPolicyContext(
-                   new EmployeeOnboardingValueObject(
-                       status: preparedEmployee.OnBoardingStatus,
-                       employeeExists: preparedEmployee.EmployeeExists,
-                       hasDepartment: preparedEmployee.HasDepartment));
-                       
+                new EmployeeOnboardingPolicyContext(
+                    new EmployeeOnboardingValueObject(
+                        preparedEmployee.OnBoardingStatus,
+                        preparedEmployee.UserExists,
+                        preparedEmployee.EmployeeExists,
+                        preparedEmployee.HasDepartment,
+                        preparedEmployee.PayrollRecordExists,
+                        preparedEmployee.AccessRequestExists,
+                        preparedEmployee.OnboardingTaskExists));
+
             var policyResult = _employeeOnboardingPolicy.Apply(policyContext);
 
-            await _observableEventHandler.DispatchAsync(policyResult.DomainEvents);
+            /*
+             * Publish the domain events produced by the policy decision.
+             *
+             * Observers record the decision through logs, traces and metrics,
+             * while the PolicyResult remains the source of the response
+             * returned to the caller.
+             */
+            await _observableEventHandler
+                .DispatchAsync(policyResult.DomainEvents);
 
             if (!policyResult.IsSuccess)
             {

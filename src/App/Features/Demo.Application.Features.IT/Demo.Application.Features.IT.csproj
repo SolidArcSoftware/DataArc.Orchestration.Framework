@@ -12,4 +12,9 @@
     <None Remove="UserImports\**" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="DataArc.Orchestrator" Version="2.0.1" />
+    <PackageReference Include="DataArc.Observer" Version="2.0.1" />
+  </ItemGroup>
+
 </Project>

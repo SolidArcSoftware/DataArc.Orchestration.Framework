@@ -1,11 +1,10 @@
-﻿using Microsoft.Extensions.Configuration;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.DependencyInjection.Extensions;
-using Microsoft.EntityFrameworkCore;
 
-using Demo.Infrastructure.Identity.DbContextst;
-using Demo.Infrastructure.Identity.Repositories;
 using Demo.Application.Domain.Identity.Repositories;
+using Demo.Infrastructure.Identity.Persistence.DbContexts;
+using Demo.Infrastructure.Identity.Persistence.Repositories;
 
 namespace Demo.Infrastructure.Identity
 {
@@ -15,15 +14,10 @@ namespace Demo.Infrastructure.Identity
             this IServiceCollection services,
             ConfigurationManager configurationManager)
         {
-            services.AddDbContextFactory<AuthDbContext>(
-                options =>
-                    options.UseSqlServer(
-                        configurationManager.GetConnectionString(
-                            "SASAuthDb")),
-                ServiceLifetime.Scoped);
+            services.AddDbContextFactory<AuthDbContext>(options => options.UseSqlServer(configurationManager.GetConnectionString("SASAuthDb")));
 
             // Repository
-            services.TryAddScoped<IIDentityRepository, IDentityRepository>();
+            services.AddSingleton<IIDentityRepository, IDentityRepository>();
 
             return services;
         }

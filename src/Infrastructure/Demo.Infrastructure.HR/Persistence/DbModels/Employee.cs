@@ -48,8 +48,5 @@ namespace Demo.Infrastructure.HR.Persistence.DbModels
 
         [Required]
         public int UserId { get; set; }
-        //[ForeignKey(nameof(UserId))]
-        //public AuthUser? AuthUsers { get; set; }
-        //TODO:Removed foreign key for microservice split   
     }
 }

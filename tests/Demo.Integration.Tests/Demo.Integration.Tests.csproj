@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
@@ -38,6 +38,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\src\Infrastructure\Demo.Infrastructure.Operations\Demo.Infrastructure.Operations.csproj" />
     <ProjectReference Include="..\..\src\Modules\Demo.Modules.Finance\Demo.Modules.Finance.csproj" />
     <ProjectReference Include="..\..\src\Modules\Demo.Modules.HR\Demo.Modules.HR.csproj" />
     <ProjectReference Include="..\..\src\Modules\Demo.Modules.Identity\Demo.Modules.Identity.csproj" />

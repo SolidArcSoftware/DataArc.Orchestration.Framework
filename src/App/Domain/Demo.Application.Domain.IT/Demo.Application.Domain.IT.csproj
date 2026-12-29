@@ -7,10 +7,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Entities\" />
     <Folder Include="Events\" />
     <Folder Include="Policies\Contexts\" />
-    <Folder Include="Repositories\" />
     <Folder Include="ValueObjects\" />
   </ItemGroup>
 

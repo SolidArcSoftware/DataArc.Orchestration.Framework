@@ -7,7 +7,13 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Infrastructure\Persistence\Demo.Persistence.Finance\Demo.Persistence.Finance.csproj" />
+    <ProjectReference Include="..\..\App\Features\Demo.Application.Features.Finance\Demo.Application.Features.Finance.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\Demo.Infrastructure.Finance\Demo.Infrastructure.Finance.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="DataArc.OrchestrationFramework" Version="2.0.1" />
+    <PackageReference Include="DataArc.Orchestrator.AzureServiceBus" Version="1.0.0" />
   </ItemGroup>
 
 </Project>

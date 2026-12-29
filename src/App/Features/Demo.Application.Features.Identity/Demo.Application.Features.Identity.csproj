@@ -7,15 +7,23 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="UseCases\EmployeeOnboarding\Dtos\**" />
     <Compile Remove="UserResolution\**" />
+    <EmbeddedResource Remove="UseCases\EmployeeOnboarding\Dtos\**" />
     <EmbeddedResource Remove="UserResolution\**" />
+    <None Remove="UseCases\EmployeeOnboarding\Dtos\**" />
     <None Remove="UserResolution\**" />
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Remove="UseCases\EmployeeOnboarding\Dtos\UserResolutionRequestDto.cs" />
-    <Compile Remove="UseCases\EmployeeOnboarding\Dtos\UserResolutionResponseDto.cs" />
+    <Compile Remove="UseCases\EmployeeOnboarding\Orchestration\Input\EmployeeOnboardingInput.cs" />
+    <Compile Remove="UseCases\EmployeeOnboarding\Orchestration\Input\EmployeeOnboardingPreparationInput.cs" />
+    <Compile Remove="UseCases\EmployeeOnboarding\Orchestration\Ouput\EmployeeOnboardingOutput.cs" />
+    <Compile Remove="UseCases\EmployeeOnboarding\Orchestration\Ouput\EmployeeOnboardingPreparationOutput.cs" />
     <Compile Remove="UseCases\EmployeeOnboarding\Ports\IAuthOrchestrationPort.cs" />
+    <Compile Remove="UseCases\EmployeeOnboarding\Ports\IEmployeeOnboardingOrchestrationPort.cs" />
+    <Compile Remove="UseCases\EmployeeOnboarding\Services\EmployeeOnboardingService.cs" />
+    <Compile Remove="UseCases\EmployeeOnboarding\Services\IEmployeeOnboardingService.cs" />
     <Compile Remove="UseCases\EmployeeOnboarding\Services\IUserResolutionService.cs" />
     <Compile Remove="UseCases\EmployeeOnboarding\Services\UserResolutionService.cs" />
   </ItemGroup>
@@ -27,6 +35,11 @@
   <ItemGroup>
     <PackageReference Include="DataArc.Orchestrator" Version="2.0.1" />
     <PackageReference Include="DataArc.Observer" Version="2.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="UseCases\EmployeeOnboarding\Ports\" />
+    <Folder Include="UseCases\EmployeeOnboarding\Services\" />
   </ItemGroup>
 
 </Project>
