@@ -2,9 +2,8 @@
 using System.Diagnostics;
 
 using DataArc.Observer;
-
-using Demo.Application.Domain.HR.Events;
 using Demo.Orchestration.HR.UseCases.EmployeeOnboarding.Observers.Telemetry;
+using Demo.Application.Domain.HR.UseCases.EmployeeOnboarding.Events;
 
 namespace Demo.Orchestration.HR.UseCases.EmployeeOnboarding.Observers
 {

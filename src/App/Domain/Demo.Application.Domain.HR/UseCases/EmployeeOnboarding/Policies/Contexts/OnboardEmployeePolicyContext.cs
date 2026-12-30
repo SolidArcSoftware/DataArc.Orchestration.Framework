@@ -1,6 +1,6 @@
-﻿using Demo.Application.Domain.HR.ValueObjects;
+﻿using Demo.Application.Domain.HR.UseCases.EmployeeOnboarding.ValueObjects;
 
-namespace Demo.Application.Domain.HR.Policies.Contexts
+namespace Demo.Application.Domain.HR.UseCases.EmployeeOnboarding.Policies.Contexts
 {
     public sealed class OnboardEmployeePolicyContext
     {

@@ -1,8 +1,7 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-
-using Demo.Application.Domain.HR.Policies;
 using Demo.Application.Features.HR.UseCases.EmployeeOnboarding.Services;
+using Demo.Application.Domain.HR.UseCases.EmployeeOnboarding.Policies;
 
 namespace Demo.Application.Features.HR
 {

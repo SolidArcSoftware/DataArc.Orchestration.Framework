@@ -1,4 +1,4 @@
-﻿namespace Demo.Application.Domain.HR.ValueObjects
+﻿namespace Demo.Application.Domain.HR.UseCases.EmployeeOnboarding.ValueObjects
 {
     public sealed class OnBoardEmployeeValueObject
     {

@@ -1,7 +1,6 @@
 ﻿using DataArc.Observer;
-
-using Demo.Application.Domain.HR.Policies;
 using Demo.Application.Domain.HR.Policies.Contexts;
+using Demo.Application.Domain.HR.UseCases.EmployeeOnboarding.Policies;
 using Demo.Application.Domain.HR.ValueObjects;
 
 using Demo.Application.Features.HR.UseCases.EmployeeOnboarding.Contracts.Input;

@@ -1,8 +1,8 @@
 ﻿using Demo.Application.Domain.HR.Events;
-using Demo.Application.Domain.HR.Policies.Contexts;
+using Demo.Application.Domain.HR.UseCases.EmployeeOnboarding.Policies.Contexts;
 using Demo.Application.Domain.SharedKernel;
 
-namespace Demo.Application.Domain.HR.Policies
+namespace Demo.Application.Domain.HR.UseCases.EmployeeOnboarding.Policies
 {
     public class OnboardEmployeePolicy : IEmployeeOnboardingPolicy
     {
