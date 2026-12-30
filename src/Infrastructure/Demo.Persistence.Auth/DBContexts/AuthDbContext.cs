@@ -1,7 +1,8 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using Demo.Persistence.Auth.DbModels;
+
+using Demo.Persistence.Shared.DbModels;
 
 namespace Demo.Persistence.Auth.DBContexts
 {

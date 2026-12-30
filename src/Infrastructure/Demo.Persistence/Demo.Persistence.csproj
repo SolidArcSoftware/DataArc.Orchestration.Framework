@@ -12,19 +12,39 @@
   <ItemGroup>
     <Compile Remove="Database\Creator\**" />
     <Compile Remove="Modules\Auth\**" />
+    <Compile Remove="Modules\Finance\**" />
+    <Compile Remove="Modules\HR\**" />
+    <Compile Remove="Modules\IT\**" />
     <Compile Remove="Utils\**" />
     <EmbeddedResource Remove="Database\Creator\**" />
     <EmbeddedResource Remove="Modules\Auth\**" />
+    <EmbeddedResource Remove="Modules\Finance\**" />
+    <EmbeddedResource Remove="Modules\HR\**" />
+    <EmbeddedResource Remove="Modules\IT\**" />
     <EmbeddedResource Remove="Utils\**" />
     <None Remove="Database\Creator\**" />
     <None Remove="Modules\Auth\**" />
+    <None Remove="Modules\Finance\**" />
+    <None Remove="Modules\HR\**" />
+    <None Remove="Modules\IT\**" />
     <None Remove="Utils\**" />
   </ItemGroup>
 
   <ItemGroup>
     <Compile Remove="Database\DBContexts\AuthDbContext.cs" />
+    <Compile Remove="Database\DBContexts\FinanceDbContext.cs" />
+    <Compile Remove="Database\DBContexts\HrDbContext.cs" />
+    <Compile Remove="Database\DBContexts\ItDbContext.cs" />
+    <Compile Remove="Database\DBContexts\OperationsDbContext.cs" />
+    <Compile Remove="Database\DBModels\AccessRequest.cs" />
     <Compile Remove="Database\DBModels\AuthRole.cs" />
     <Compile Remove="Database\DBModels\AuthUser.cs" />
+    <Compile Remove="Database\DBModels\Department.cs" />
+    <Compile Remove="Database\DBModels\Employee.cs" />
+    <Compile Remove="Database\DBModels\EmployeeDepartment.cs" />
+    <Compile Remove="Database\DBModels\Employer.cs" />
+    <Compile Remove="Database\DBModels\OnboardingTask.cs" />
+    <Compile Remove="Database\DBModels\PayrollRecord.cs" />
   </ItemGroup>
 
   <ItemGroup>
@@ -39,6 +59,11 @@
     <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="10.0.16" />
 
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Database\DBContexts\" />
+    <Folder Include="Database\DBModels\" />
   </ItemGroup>
 
 </Project>

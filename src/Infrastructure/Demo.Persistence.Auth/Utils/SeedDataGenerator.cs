@@ -1,4 +1,4 @@
-﻿using Demo.Persistence.Auth.DbModels;
+﻿using Demo.Persistence.Shared.DbModels;
 
 namespace Demo.Persistence.Auth.Utils
 {

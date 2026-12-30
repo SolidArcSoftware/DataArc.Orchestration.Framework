@@ -1,10 +1,9 @@
 ﻿using DataArc.Orchestrator;
 using Microsoft.Extensions.DependencyInjection;
-
-using Demo.Orchestration.Auth.UseCases.UserImports.Adapters;
 using Demo.Orchestration.Auth.UseCases.UserImports.Orchestrators;
 
 using Demo.Application.Features.Auth.UseCases.UserImports.Ports;
+using Demo.Orchestration.Auth.Adapters;
 
 namespace Demo.Orchestration.Auth
 {

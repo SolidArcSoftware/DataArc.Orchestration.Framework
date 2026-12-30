@@ -1,0 +1,33 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="HR\**" />
+    <Compile Remove="UseCases\EmployeeOnboarding\Orchestrators\Input\**" />
+    <Compile Remove="UseCases\EmployeeOnboarding\Orchestrators\Ouput\**" />
+    <Compile Remove="Ports\**" />
+    <EmbeddedResource Remove="HR\**" />
+    <EmbeddedResource Remove="UseCases\EmployeeOnboarding\Orchestrators\Input\**" />
+    <EmbeddedResource Remove="UseCases\EmployeeOnboarding\Orchestrators\Ouput\**" />
+    <EmbeddedResource Remove="Ports\**" />
+    <None Remove="HR\**" />
+    <None Remove="UseCases\EmployeeOnboarding\Orchestrators\Input\**" />
+    <None Remove="UseCases\EmployeeOnboarding\Orchestrators\Ouput\**" />
+    <None Remove="Ports\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\App\Features\Demo.Application.Features.HR\Demo.Application.Features.HR.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\Demo.Persistence.Auth\Demo.Persistence.Auth.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\Demo.Persistence.Finance\Demo.Persistence.Finance.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\Demo.Persistence.HR\Demo.Persistence.HR.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\Demo.Persistence.IT\Demo.Persistence.IT.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\Demo.Persistence.Operations\Demo.Persistence.Operations.csproj" />
+  </ItemGroup>
+
+</Project>

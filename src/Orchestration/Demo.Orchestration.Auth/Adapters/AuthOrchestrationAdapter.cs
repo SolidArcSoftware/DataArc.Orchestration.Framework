@@ -7,7 +7,7 @@ using Demo.Application.Features.Auth.UseCases.UserImports.Contracts.Output;
 
 using Demo.Orchestration.Auth.UseCases.UserImports.Orchestrators;
 
-namespace Demo.Orchestration.Auth.UseCases.UserImports.Adapters
+namespace Demo.Orchestration.Auth.Adapters
 {
     internal class AuthOrchestrationAdapter : IAuthOrchestrationPort
     {

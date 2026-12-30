@@ -42,7 +42,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\App\Demo.Application.Modules\Demo.Application.Modules.csproj" />
+    <ProjectReference Include="..\..\src\App\Modules\Demo.Application.Modules.Auth\Demo.Application.Modules.Auth.csproj" />
+    <ProjectReference Include="..\..\src\App\Modules\Demo.Application.Modules.Finance\Demo.Application.Modules.Finance.csproj" />
+    <ProjectReference Include="..\..\src\App\Modules\Demo.Application.Modules.HR\Demo.Application.Modules.HR.csproj" />
+    <ProjectReference Include="..\..\src\App\Modules\Demo.Application.Modules.IT\Demo.Application.Modules.IT.csproj" />
+    <ProjectReference Include="..\..\src\App\Modules\Demo.Application.Modules.Operations\Demo.Application.Modules.Operations.csproj" />
   </ItemGroup>
 
 </Project>
