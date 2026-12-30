@@ -7,10 +7,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="DbModels\Employee.cs" />
-  </ItemGroup>
-
-  <ItemGroup>
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.16" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.16" />
 

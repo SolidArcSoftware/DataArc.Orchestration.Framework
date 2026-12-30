@@ -1,6 +1,7 @@
-﻿using Demo.Application.Domain.HR.Events;
+﻿using Demo.Application.Domain.SharedKernel;
+
+using Demo.Application.Domain.HR.UseCases.EmployeeOnboarding.Events;
 using Demo.Application.Domain.HR.UseCases.EmployeeOnboarding.Policies.Contexts;
-using Demo.Application.Domain.SharedKernel;
 
 namespace Demo.Application.Domain.HR.UseCases.EmployeeOnboarding.Policies
 {
