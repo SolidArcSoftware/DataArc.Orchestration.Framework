@@ -42,6 +42,7 @@ namespace Demo.Integration.Tests.Database
 
             var licenseKey = configuration["DataArc:LicenseKey"];
             var services = new ServiceCollection();
+            services.AddLogging();
 
             services
                 .AddDataArcCore(options =>

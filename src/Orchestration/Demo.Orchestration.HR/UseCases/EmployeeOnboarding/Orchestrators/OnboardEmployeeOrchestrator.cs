@@ -219,7 +219,10 @@ namespace Demo.Orchestration.HR.Orchestrators
                 await transaction.CommitAsync();
 
                 output.EmployeeId = employee.Id;
+                output.EmployeeDepartmentId = employeeDepartment.Id;
                 output.PayrollRecordId = payrollRecord.Id;
+                output.AccessRequestId = accessRequest.Id;
+                output.OnboardingTaskId = onboardingTask.Id;
 
                 return output;
             }

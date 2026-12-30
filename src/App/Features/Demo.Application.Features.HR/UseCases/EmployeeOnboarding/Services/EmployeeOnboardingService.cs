@@ -119,7 +119,10 @@ namespace Demo.Application.Features.HR.UseCases.EmployeeOnboarding.Services
             return new OnboardEmployeeResponseDto
             {
                 EmployeeId = output.EmployeeId,
-                PayrollRecordId = output.PayrollRecordId
+                EmployeeDepartmentId = output.EmployeeDepartmentId,
+                PayrollRecordId = output.PayrollRecordId,
+                AccessRequestId = output.AccessRequestId,
+                OnboardingTaskId = output.OnboardingTaskId
             };
         }
     }
