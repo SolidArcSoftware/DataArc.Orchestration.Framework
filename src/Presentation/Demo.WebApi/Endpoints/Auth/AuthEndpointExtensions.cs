@@ -1,4 +1,4 @@
-﻿using Demo.Application.Features.Auth.UserImports.Services;
+﻿using Demo.Application.Features.Auth.UseCases.UserImports.Services;
 
 namespace Demo.WebApi.Endpoints.Auth
 {

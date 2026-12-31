@@ -1,7 +1,7 @@
-﻿using Demo.Application.Features.HR.EmployeeOnboarding.Dtos;
-using Demo.Application.Features.HR.EmployeeOnboarding.Services;
+﻿using Microsoft.AspNetCore.Mvc;
 
-using Microsoft.AspNetCore.Mvc;
+using Demo.Application.Features.HR.UseCases.EmployeeOnboarding.Services;
+using Demo.Application.Features.HR.UseCases.EmployeeOnboarding.Dtos;
 
 namespace Demo.WebApi.Endpoints.HR
 {

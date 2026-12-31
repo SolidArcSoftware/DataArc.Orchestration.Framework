@@ -1,18 +1,24 @@
 using DataArc.Core;
 using DataArc.EntityFrameworkCore;
 
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+
 using Demo.Application.Modules.Auth;
 using Demo.Application.Modules.Finance;
 using Demo.Application.Modules.HR;
 using Demo.Application.Modules.IT;
 using Demo.Application.Modules.Operations;
-using Demo.Persistence.Database.DbContexts;
-using Demo.Persistence.DbContexts;
-using Demo.Persistence.DbModels;
 
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
+using Demo.Persistence.Auth.DBContexts;
+using Demo.Persistence.HR.DbContexts;
+using Demo.Persistence.IT.DbContexts;
+using Demo.Persistence.Operations.DbContexts;
+using Demo.Persistence.Finance.DbContexts;
+
+using Demo.Persistence.Shared.DbModels;
+using Demo.Persistence.HR.DbModels;
 
 namespace Demo.Integration.Tests.Database
 {
@@ -36,6 +42,7 @@ namespace Demo.Integration.Tests.Database
 
             var licenseKey = configuration["DataArc:LicenseKey"];
             var services = new ServiceCollection();
+            services.AddLogging();
 
             services
                 .AddDataArcCore(options =>
@@ -52,7 +59,7 @@ namespace Demo.Integration.Tests.Database
             // and Finance persistence boundaries within the same physical database.
             services.AddIdentityModule(configuration);
             services.AddHRModule(configuration);
-            services.AddITModule(configuration);
+            services.AddItModule(configuration);
             services.AddOperationsModule(configuration);
             services.AddFinanceModule(configuration);
 

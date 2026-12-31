@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\App\Features\Demo.Application.Features.HR\Demo.Application.Features.HR.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\Demo.Persistence.Auth\Demo.Persistence.Auth.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\Demo.Persistence.Finance\Demo.Persistence.Finance.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\Demo.Persistence.HR\Demo.Persistence.HR.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\Demo.Persistence.IT\Demo.Persistence.IT.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\Demo.Persistence.Operations\Demo.Persistence.Operations.csproj" />
+  </ItemGroup>
+
+</Project>

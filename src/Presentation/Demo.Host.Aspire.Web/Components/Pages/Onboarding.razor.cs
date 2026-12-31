@@ -75,10 +75,14 @@ public partial class Onboarding
             }
 
             SuccessMessage =
-                $"Identity user {UserName} was onboarded as " +
-                $"employee {result.EmployeeId:N0} in " +
+                $"Identity user {UserName} was successfully onboarded in " +
                 $"{stopwatch.ElapsedMilliseconds:N0} milliseconds. " +
-                $"Payroll record {result.PayrollRecordId:N0} was created.";
+                $"Created records: " +
+                $"HR Employee {result.EmployeeId:N0}, " +
+                $"HR Department Assignment {result.EmployeeDepartmentId:N0}, " +
+                $"Finance Payroll Record {result.PayrollRecordId:N0}, " +
+                $"IT Access Request {result.AccessRequestId:N0}, " +
+                $"and Operations Onboarding Task {result.OnboardingTaskId:N0}.";
         }
         catch (Exception exception)
         {
@@ -150,6 +154,9 @@ public partial class Onboarding
     public sealed class OnboardEmployeeResponse
     {
         public int EmployeeId { get; set; }
+        public int EmployeeDepartmentId { get; set; }
         public int PayrollRecordId { get; set; }
+        public int AccessRequestId { get; set; }
+        public int OnboardingTaskId { get; set; }
     }
 }

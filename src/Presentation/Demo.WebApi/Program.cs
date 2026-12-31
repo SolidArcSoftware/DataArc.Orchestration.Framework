@@ -1,14 +1,16 @@
 using DataArc.EntityFrameworkCore;
 
+using Demo.Persistence.Shared.SeedWork;
+
 using Demo.Application.Modules.Auth;
 using Demo.Application.Modules.Finance;
 using Demo.Application.Modules.HR;
 using Demo.Application.Modules.IT;
 using Demo.Application.Modules.Operations;
-using Demo.Persistence.Database;
-using Demo.Persistence.Database.Seeder;
+
 using Demo.WebApi.Endpoints.Auth;
 using Demo.WebApi.Endpoints.HR;
+
 using Demo.WebApi.Swagger;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -34,10 +36,8 @@ builder.Services.AddDataArcCore();
 builder.Services.AddIdentityModule(builder.Configuration);
 builder.Services.AddHRModule(builder.Configuration);
 builder.Services.AddFinanceModule(builder.Configuration);
-builder.Services.AddITModule(builder.Configuration);
+builder.Services.AddItModule(builder.Configuration);
 builder.Services.AddOperationsModule(builder.Configuration);
-
-builder.Services.AddSeederRegistration();
 
 var app = builder.Build();
 
@@ -50,7 +50,7 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var databaseSeeder =
-        scope.ServiceProvider.GetRequiredService<IDatabaseSeeder>();
+        scope.ServiceProvider.GetRequiredKeyedService<IDatabaseSeeder>("HRDatabaseSeeder");
 
     await databaseSeeder.SeedDatabaseAsync();
 }

@@ -1,7 +1,7 @@
-﻿using Demo.Application.Features.HR.EmployeeOnboarding.Dtos;
-
-using Microsoft.OpenApi.Any;
+﻿using Microsoft.OpenApi.Any;
 using Microsoft.OpenApi.Models;
+
+using Demo.Application.Features.HR.UseCases.EmployeeOnboarding.Dtos;
 
 using Swashbuckle.AspNetCore.SwaggerGen;
 
